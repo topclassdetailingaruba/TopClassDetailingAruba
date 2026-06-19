@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TopClass Detailing Aruba | Premium Auto Detailing in San Nicolas</title>
+<meta name="description" content="Premium auto detailing in San Nicolas, Aruba. Interior detailing, ceramic coating, full packages, deep cleaning, polish & maintenance programs. Book via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0b0c;
+    --charcoal:#1a1a1d;
+    --charcoal-2:#242428;
+    --white:#f6f5f2;
+    --red:#e10600;
+    --red-dim:#9c0500;
+    --gray:#8d8d92;
+    --line:rgba(246,245,242,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.05em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  /* ===== Racing stripe signature ===== */
+  .stripe-divider{
+    position:relative;
+    height:14px;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--red) 0 28px,
+      var(--black) 28px 56px
+    );
+    border-top:2px solid var(--white);
+    border-bottom:2px solid var(--white);
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 20px;
+    background:rgba(11,11,12,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-size:18px; font-weight:700; display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px;height:8px;background:var(--red);border-radius:50%;display:inline-block;}
+  .topbar-call{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--red);
+    border:1px solid var(--red);
+    padding:8px 14px;
+    border-radius:2px;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding-top:80px;
+  }
+  .hero-img-wrap{
+    position:absolute; inset:0;
+  }
+  .hero-img-wrap img{
+    filter:brightness(0.55) contrast(1.1);
+  }
+  .hero-img-wrap::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(11,11,12,0.2) 0%, rgba(11,11,12,0.95) 92%);
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    padding:0 20px 36px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--red);
+    font-size:12px;
+    letter-spacing:0.15em;
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{
+    content:''; width:22px; height:2px; background:var(--red);
+  }
+  .hero h1{
+    font-size:clamp(40px, 11vw, 64px);
+    line-height:1.02;
+    margin-bottom:18px;
+  }
+  .hero h1 span{color:var(--red);}
+  .hero p{
+    color:var(--gray);
+    font-size:16px;
+    max-width:480px;
+    margin-bottom:28px;
+    line-height:1.5;
+  }
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 22px;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    font-size:14px;
+    letter-spacing:0.04em;
+    border-radius:2px;
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--red); color:var(--white);}
+  .btn-outline{background:transparent; color:var(--white); border:1px solid var(--line);}
+
+  /* ===== Section base ===== */
+  section{padding:72px 20px;}
+  .section-head{margin-bottom:36px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:clamp(28px,7vw,40px); line-height:1.05;}
+  .section-head p{color:var(--gray); margin-top:12px; max-width:520px; font-size:15px;}
+
+  /* ===== Services ===== */
+  .services{background:var(--black);}
+  .service-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service{
+    background:var(--black);
+    padding:24px 20px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .service .num{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--red);
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .service .name{
+    font-family:'Oswald',sans-serif;
+    font-size:18px;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    flex:1;
+  }
+  .service .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--gray);
+    text-align:right;
+    flex-shrink:0;
+  }
+
+  /* ===== Gallery ===== */
+  .gallery{background:var(--charcoal);}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .gallery-grid figure{
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:var(--charcoal-2);
+  }
+  .gallery-grid figure:nth-child(1),
+  .gallery-grid figure:nth-child(4){
+    aspect-ratio:4/5;
+  }
+  .gallery-grid figure.wide{
+    grid-column:span 2;
+    aspect-ratio:16/9;
+  }
+  .gallery-grid figcaption{
+    position:absolute; bottom:0; left:0; right:0;
+    padding:10px 12px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--white);
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,0.75));
+  }
+
+  /* ===== Why us ===== */
+  .why{background:var(--black);}
+  .why-grid{display:grid; gap:24px;}
+  .why-item{border-left:2px solid var(--red); padding-left:16px;}
+  .why-item h3{font-size:17px; margin-bottom:6px;}
+  .why-item p{color:var(--gray); font-size:14px; line-height:1.5;}
+
+  /* ===== Maintenance program callout ===== */
+  .program{
+    background:var(--charcoal);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .program-inner{
+    background:var(--charcoal-2);
+    border:1px solid var(--line);
+    padding:28px 22px;
+    border-radius:2px;
+  }
+  .program h2{font-size:24px; margin-bottom:10px;}
+  .program p{color:var(--gray); font-size:14px; margin-bottom:20px; line-height:1.55;}
+
+  /* ===== Contact / Booking ===== */
+  .contact{background:var(--black); text-align:left;}
+  .contact h2{font-size:clamp(30px,8vw,44px); margin-bottom:14px;}
+  .contact p{color:var(--gray); margin-bottom:30px; max-width:460px; font-size:15px;}
+  .contact-cards{display:grid; gap:14px;}
+  .ccard{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px;
+    padding:20px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:var(--charcoal);
+  }
+  .ccard .left{display:flex; align-items:center; gap:14px;}
+  .ccard .icon{
+    width:42px;height:42px;flex-shrink:0;
+    border-radius:50%;
+    background:var(--red);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+  }
+  .ccard .label{font-family:'Oswald',sans-serif; font-size:15px; text-transform:uppercase;}
+  .ccard .sub{font-family:'JetBrains Mono',monospace; color:var(--gray); font-size:12px; margin-top:2px;}
+  .ccard .arrow{color:var(--red); font-size:20px;}
+
+  .location-line{
+    margin-top:30px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--gray);
+    display:flex; align-items:center; gap:8px;
+  }
+  .location-line .dot{width:6px;height:6px;background:var(--red);border-radius:50%;}
+
+  /* ===== Social ===== */
+  .social-row{
+    display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;
+  }
+  .social-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 16px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    font-family:'Oswald',sans-serif;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .social-pill:hover{border-color:var(--red); background:var(--charcoal);}
+  .social-ic{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--red);
+    font-weight:600;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    padding:28px 20px 100px;
+    text-align:center;
+    color:var(--gray);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+  }
+  footer .fname{color:var(--white); display:block; margin-bottom:6px; font-size:13px;}
+  .footer-social{
+    margin-top:14px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .footer-social a{color:var(--gray); transition:color .15s ease;}
+  .footer-social a:hover{color:var(--red);}
+
+  /* ===== Sticky mobile CTA ===== */
+  .sticky-cta{
+    position:fixed; bottom:0; left:0; right:0; z-index:99;
+    display:flex;
+    border-top:1px solid var(--line);
+    background:rgba(11,11,12,0.97);
+    backdrop-filter:blur(10px);
+  }
+  .sticky-cta a{
+    flex:1;
+    text-align:center;
+    padding:16px 10px;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    font-size:14px;
+    letter-spacing:0.03em;
+  }
+  .sticky-cta .wa{background:var(--red); color:var(--white);}
+  .sticky-cta .call{color:var(--white);}
+
+  @media (min-width:760px){
+    .gallery-grid{grid-template-columns:repeat(3,1fr);}
+    .gallery-grid figure.wide{grid-column:span 1; aspect-ratio:4/5;}
+    .why-grid{grid-template-columns:repeat(3,1fr);}
+    .service .name{font-size:20px;}
+    section{padding:100px 48px;}
+    .hero-content{padding:0 48px 60px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><span class="dot"></span>TOPCLASS<span style="color:var(--red)">.</span></div>
+  <a href="tel:+2977370377" class="topbar-call">+297 737 0377</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-img-wrap"><img src="images/hero-isuzu.jpeg" alt="Freshly detailed Isuzu D-Max in San Nicolas, Aruba"></div>
+  <div class="hero-content">
+    <div class="eyebrow">SAN NICOLAS, ARUBA</div>
+    <h1>TOP CLASS<br><span>DETAILING</span> ARUBA</h1>
+    <p>Hand-finished interior and exterior detailing for the cars Aruba actually drives. Trucks, SUVs, JDM builds — done with care, not a conveyor belt.</p>
+    <div class="btn-row">
+      <a href="https://wa.me/2977370377?text=Hi%20TopClass%2C%20I%27d%20like%20to%20book%20a%20detail" class="btn btn-primary">Book on WhatsApp →</a>
+      <a href="#services" class="btn btn-outline">See Services</a>
+    </div>
+  </div>
+</header>
+
+<div class="stripe-divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="section-head">
+    <div class="eyebrow">THE LINE-UP</div>
+    <h2>What We Detail</h2>
+    <p>Every service is done by hand on-site in San Nicolas. Pick one, or run the full package.</p>
+  </div>
+  <div class="service-grid">
+    <div class="service"><span class="num">01</span><span class="name">Interior Detailing</span><span class="tag">Deep clean</span></div>
+    <div class="service"><span class="num">02</span><span class="name">Polish & Ceramic Coating</span><span class="tag">2-Year Protection</span></div>
+    <div class="service"><span class="num">03</span><span class="name">Full Package In & Out</span><span class="tag">Most popular</span></div>
+    <div class="service"><span class="num">04</span><span class="name">Deep Cleaning</span><span class="tag">Stains & odor</span></div>
+    <div class="service"><span class="num">05</span><span class="name">Sticker Removal</span><span class="tag">Clean surface</span></div>
+    <div class="service"><span class="num">06</span><span class="name">Undercarriage Wash</span><span class="tag">Salt & sand</span></div>
+    <div class="service"><span class="num">07</span><span class="name">Maintenance Program</span><span class="tag">Recurring care</span></div>
+    <div class="service"><span class="num">08</span><span class="name">Headlight Restoration</span><span class="tag">Clear again</span></div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="section-head">
+    <div class="eyebrow">RECENT WORK</div>
+    <h2>Cars We've Detailed</h2>
+  </div>
+  <div class="gallery-grid">
+    <figure><img src="images/civic.jpeg" alt="Honda Civic Type R detailed"><figcaption>HONDA CIVIC TYPE R</figcaption></figure>
+    <figure><img src="images/kia-front.jpeg" alt="Kia Sportage detailed front"><figcaption>KIA SPORTAGE</figcaption></figure>
+    <figure class="wide"><img src="images/fortuner-rear.jpeg" alt="Toyota Fortuner detailed rear"><figcaption>TOYOTA FORTUNER SRV</figcaption></figure>
+    <figure><img src="images/isuzu-side.jpeg" alt="Isuzu D-Max detailed side"><figcaption>ISUZU D-MAX</figcaption></figure>
+    <figure><img src="images/tucson.jpeg" alt="Hyundai Tucson detailed"><figcaption>HYUNDAI TUCSON</figcaption></figure>
+    <figure><img src="images/datsun.jpeg" alt="Classic Datsun detailed in garage"><figcaption>CLASSIC DATSUN BUILD</figcaption></figure>
+    <figure><img src="images/headlight-before.jpeg" alt="Foggy headlight before restoration"><figcaption>HEADLIGHT — BEFORE</figcaption></figure>
+    <figure><img src="images/headlight-after.jpeg" alt="Clear headlight after restoration"><figcaption>HEADLIGHT — AFTER</figcaption></figure>
+    <figure><img src="images/jeep-lifted.jpeg" alt="Lifted Jeep Wrangler detailed"><figcaption>LIFTED JEEP WRANGLER</figcaption></figure>
+    <figure><img src="images/classic-red.jpeg" alt="Classic red Studebaker detailed"><figcaption>CLASSIC RESTORATION</figcaption></figure>
+    <figure class="wide"><img src="images/jeep-white.jpeg" alt="White Jeep Wrangler detailed"><figcaption>JEEP WRANGLER</figcaption></figure>
+    <figure><img src="images/sedan-orange.jpeg" alt="Sedan with orange accents detailed"><figcaption>CUSTOM SEDAN</figcaption></figure>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-head">
+    <div class="eyebrow">WHY TOPCLASS</div>
+    <h2>Built On Trust, Not Volume</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <h3>By Hand, On Site</h3>
+      <p>No automated tunnels. Every panel and seam gets attention, on your driveway or ours.</p>
+    </div>
+    <div class="why-item">
+      <h3>Local & Reachable</h3>
+      <p>Based in San Nicolas. Message us directly on WhatsApp — no call centers, no apps to download.</p>
+    </div>
+    <div class="why-item">
+      <h3>All Vehicle Types</h3>
+      <p>From daily SUVs to built JDM project cars, we detail what Aruba actually drives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAINTENANCE PROGRAM -->
+<section class="program">
+  <div class="program-inner">
+    <div class="eyebrow">07 / MAINTENANCE PROGRAM</div>
+    <h2>Keep It Clean, On Schedule</h2>
+    <p>Skip the back-and-forth. Set up a recurring detail — weekly, biweekly, or monthly — and we handle the rest. Just tell us what works for your car and your calendar.</p>
+    <a href="https://wa.me/2977370377?text=Hi%2C%20I%27m%20interested%20in%20the%20maintenance%20program" class="btn btn-primary">Set Up a Program →</a>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="eyebrow">GET IN TOUCH</div>
+  <h2>Let's Get Your<br>Car Detailed</h2>
+  <p>Send us a photo of your car and what it needs — we'll reply with a quote and the next available slot.</p>
+  <div class="contact-cards">
+    <a href="https://wa.me/2977370377?text=Hi%20TopClass%2C%20I%27d%20like%20to%20book%20a%20detail" class="ccard">
+      <div class="left">
+        <div class="icon">💬</div>
+        <div>
+          <div class="label">WhatsApp</div>
+          <div class="sub">+297 737 0377 — fastest reply</div>
+        </div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a href="tel:+2977370377" class="ccard">
+      <div class="left">
+        <div class="icon">📞</div>
+        <div>
+          <div class="label">Call Us</div>
+          <div class="sub">+297 737 0377</div>
+        </div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+  <div class="location-line"><span class="dot"></span>San Nicolas, Aruba — One Happy Island</div>
+
+  <div class="social-row">
+    <a href="https://www.instagram.com/topclassdetailingaruba" target="_blank" rel="noopener" class="social-pill">
+      <span class="social-ic">IG</span> Instagram
+    </a>
+    <a href="https://www.facebook.com/share/18x8FDvaWE/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-pill">
+      <span class="social-ic">FB</span> Facebook
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="fname">TOPCLASS DETAILING ARUBA</span>
+  San Nicolas, Aruba · Bookings via WhatsApp
+  <div class="footer-social">
+    <a href="https://www.instagram.com/topclassdetailingaruba" target="_blank" rel="noopener">Instagram</a>
+    <span>·</span>
+    <a href="https://www.facebook.com/share/18x8FDvaWE/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="https://wa.me/2977370377?text=Hi%20TopClass%2C%20I%27d%20like%20to%20book%20a%20detail" class="wa">WhatsApp Us</a>
+  <a href="tel:+2977370377" class="call">Call Now</a>
+</div>
+
+</body>
+</html>
